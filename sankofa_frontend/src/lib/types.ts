@@ -19,29 +19,49 @@ export interface SusuGroup {
   id: string;
   name: string;
   description?: string;
-  cycleStatus: 'draft' | 'onboarding' | 'active' | 'completed' | 'paused';
+  // API response fields
+  memberIds: string[];
+  memberNames: string[];
+  invites: any[];
+  ownerId?: string;
+  ownerName?: string;
+  ownedByPlatform?: boolean;
+  targetMemberCount: number;
   contributionAmount: number;
-  contributionFrequency: 'daily' | 'weekly' | 'biweekly' | 'monthly';
-  totalMembers: number;
-  currentCycle?: number;
+  cycleNumber: number;
+  totalCycles: number;
   nextPayoutDate?: string;
-  nextPayoutRecipient?: string;
-  totalPool: number;
-  heroImage?: string;
+  payoutOrder?: string;
+  isPublic: boolean;
+  frequency: string;
+  location?: string;
+  requiresApproval: boolean;
   createdAt: string;
   updatedAt: string;
+  // Computed fields for frontend compatibility
+  totalMembers?: number;
+  contributionFrequency?: string;
+  cycleStatus?: string;
+  totalPool?: number;
+  nextPayoutRecipient?: string;
+  heroImage?: string;
 }
 
 export interface SavingsGoal {
   id: string;
-  name: string;
+  userId: string;
+  title: string;
   category: string;
   targetAmount: number;
-  savedAmount: number;
-  targetDate?: string;
-  status: 'active' | 'completed' | 'paused';
+  currentAmount: number;
+  deadline: string;
   createdAt: string;
   updatedAt: string;
+  // Frontend compatibility fields
+  name?: string;
+  savedAmount?: number;
+  targetDate?: string;
+  status?: 'active' | 'completed' | 'paused';
 }
 
 export interface Transaction {

@@ -6,6 +6,7 @@
 import AppConfig from './config';
 import { ApiException } from './apiException';
 import { authService } from '../services/authService';
+import { toCamelCase, toSnakeCase } from './caseConverter';
 
 const DEFAULT_TIMEOUT = 20000; // 20 seconds
 
@@ -41,7 +42,7 @@ class ApiClient {
       const response = await fetch(url, {
         method,
         headers,
-        body: options?.body ? JSON.stringify(options.body) : undefined,
+        body: options?.body ? JSON.stringify(toSnakeCase(options.body)) : undefined,
         signal: controller.signal,
       });
 
@@ -71,7 +72,8 @@ class ApiClient {
 
       // Try to parse JSON
       try {
-        return JSON.parse(text) as T;
+        const parsed = JSON.parse(text);
+        return toCamelCase(parsed) as T;
       } catch {
         return text as T;
       }
@@ -156,12 +158,16 @@ class ApiClient {
     const formData = new FormData();
     if (fields) {
       Object.entries(fields).forEach(([key, value]) => {
-        formData.append(key, value);
+        // Convert field keys to snake_case
+        const snakeKey = key.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+        formData.append(snakeKey, value);
       });
     }
     if (files) {
       files.forEach(({ name, file }) => {
-        formData.append(name, file);
+        // Convert file keys to snake_case
+        const snakeName = name.replace(/[A-Z]/g, (letter) => `_${letter.toLowerCase()}`);
+        formData.append(snakeName, file);
       });
     }
 
@@ -197,7 +203,8 @@ class ApiClient {
       }
 
       try {
-        return JSON.parse(text) as T;
+        const parsed = JSON.parse(text);
+        return toCamelCase(parsed) as T;
       } catch {
         return text as T;
       }

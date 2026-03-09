@@ -23,38 +23,43 @@ class GroupService {
         this.cacheGroups(response);
         return response;
       }
-    } catch {
+    } catch (error) {
+      console.error('[GroupService] Failed to fetch groups:', error);
       // Fall back to cached data on error
     }
 
-    if (!this.cachedGroups) {
-      this.cachedGroups = [];
-    }
-    return this.cachedGroups;
+    // Return empty array if no groups exist (no more sample data)
+    return this.cachedGroups || [];
   }
 
   /**
    * Get a single group by ID
    */
   async getGroupById(id: string): Promise<SusuGroup | null> {
+    console.log('[GroupService] Getting group by ID:', id);
+    
     // Check cache first
     if (this.cachedGroups) {
       const cached = this.cachedGroups.find((g) => g.id === id);
       if (cached) {
+        console.log('[GroupService] Found group in cache:', cached);
         return cached;
       }
     }
 
     try {
+      console.log('[GroupService] Fetching group from API:', id);
       const response = await apiClient.get<SusuGroup>(`/api/groups/${id}/`);
       if (response) {
+        console.log('[GroupService] Found group from API:', response);
         this.upsertCachedGroup(response);
         return response;
       }
-    } catch {
-      // Return null on error
+    } catch (error) {
+      console.error('[GroupService] Failed to fetch group by ID:', error);
     }
 
+    console.log('[GroupService] Group not found:', id);
     return null;
   }
 

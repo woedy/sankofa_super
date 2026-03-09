@@ -128,15 +128,12 @@ class User(AbstractBaseUser, PermissionsMixin):
         return self.full_name or self.phone_number
 
     def get_wallet(self):
-        wallet = getattr(self, "wallet", None)
-        if wallet is not None:
-            return wallet
-
+        # Always fetch wallet from database to ensure balance is current
+        # Don't cache to avoid stale balance data
         from django.apps import apps as django_apps
 
         Wallet = django_apps.get_model("transactions", "Wallet")
         wallet = Wallet.objects.ensure_for_user(self)
-        setattr(self, "wallet", wallet)
         return wallet
 
     @property

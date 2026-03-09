@@ -23,14 +23,13 @@ class TransactionService {
         this.cacheTransactions(response);
         return response;
       }
-    } catch {
+    } catch (error) {
+      console.error('[TransactionService] Failed to fetch transactions:', error);
       // Fall back to cached data on error
     }
 
-    if (!this.cachedTransactions) {
-      this.cachedTransactions = [];
-    }
-    return this.cachedTransactions;
+    // Return empty array if no transactions exist (no more sample data)
+    return this.cachedTransactions || [];
   }
 
   /**

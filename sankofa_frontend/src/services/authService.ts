@@ -5,6 +5,7 @@
 
 import AppConfig from '../lib/config';
 import { ApiException } from '../lib/apiException';
+import { normalizeGhanaPhone } from '../lib/ghanaPhone';
 import type { User, RegistrationResult, OtpVerificationResult } from '../lib/types';
 
 const ACCESS_TOKEN_KEY = 'auth_access_token';
@@ -180,7 +181,8 @@ class AuthService {
       return null;
     }
     try {
-      return JSON.parse(jsonString) as User;
+      const parsed = JSON.parse(jsonString);
+      return this.parseUser(parsed);
     } catch {
       return null;
     }
@@ -207,23 +209,7 @@ class AuthService {
    * Normalize phone number to +233 format
    */
   normalizePhone(input: string): string {
-    const digits = input.replace(/\D/g, '');
-    if (!digits) {
-      return input.trim();
-    }
-    if (digits.startsWith('233') && digits.length === 12) {
-      return `+${digits}`;
-    }
-    if (digits.startsWith('0') && digits.length === 10) {
-      return `+233${digits.substring(1)}`;
-    }
-    if (digits.length === 9) {
-      return `+233${digits}`;
-    }
-    if (input.trim().startsWith('+')) {
-      return input.trim();
-    }
-    return `+${digits}`;
+    return normalizeGhanaPhone(input);
   }
 
   /**

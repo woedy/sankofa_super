@@ -1,7 +1,9 @@
 import { Link, useNavigate } from 'react-router-dom';
 import ThemeToggle from '../components/ThemeToggle';
 import PrimaryButton from '../components/PrimaryButton';
+import OptimizedImage from '../components/OptimizedImage';
 import { CheckCircle2, Smartphone, Users, Wallet, ShieldCheck } from 'lucide-react';
+import GhanaSusuImage from '../assets/images/Ghana-Susu-1.webp';
 
 const Landing = () => {
   const navigate = useNavigate();
@@ -68,7 +70,10 @@ const Landing = () => {
               demo data, dark mode, and responsive layouts tailored for Ghanaian savings communities.
             </p>
             <div className="flex flex-wrap items-center gap-4">
-              <PrimaryButton label="Take the onboarding tour" onClick={() => navigate('/onboarding')} />
+              <PrimaryButton label="Create your account" onClick={() => navigate('/auth/register')} />
+              <button onClick={() => navigate('/onboarding')} className="text-sm font-semibold text-slate-600 hover:text-primary dark:text-slate-300">
+                Take the onboarding tour
+              </button>
               <button onClick={() => navigate('/auth/login')} className="text-sm font-semibold text-primary hover:underline">
                 Already a member? Sign in →
               </button>
@@ -90,10 +95,12 @@ const Landing = () => {
           <div className="relative">
             <div className="absolute -inset-4 rounded-3xl bg-primary/20 blur-3xl dark:bg-primary/30" />
             <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-2xl dark:border-slate-800 dark:bg-slate-900">
-              <img
-                src="https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80"
+              <OptimizedImage
+                src={GhanaSusuImage}
                 alt="Sankofa members collaborating"
-                className="h-full w-full object-cover"
+                className="h-full w-full"
+                priority={true}
+                loading="eager"
               />
             </div>
           </div>

@@ -15,12 +15,19 @@ const Profile = () => {
   const preferences = [
     { label: 'Language', value: 'English' },
     { label: 'Biometrics', value: 'Not configured' },
-    { label: 'Marketing updates', value: 'Muted' }
+    { label: 'Marketing updates', value: 'Muted' },
   ];
 
   if (!user) {
     return null;
   }
+
+  const fullName = user.fullName?.trim() || user.phoneNumber || 'Member';
+  const avatarInitial = fullName.charAt(0)?.toUpperCase() || 'M';
+  const walletBalance =
+    typeof user.walletBalance === 'number' && Number.isFinite(user.walletBalance) ? user.walletBalance : 0;
+  const memberSince = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : '—';
+  const walletUpdatedAt = user.walletUpdatedAt ? new Date(user.walletUpdatedAt).toLocaleDateString() : '—';
 
   return (
     <div className="space-y-6">
@@ -36,10 +43,10 @@ const Profile = () => {
         <div className="space-y-4">
           <div className="flex items-center gap-4">
             <div className="h-16 w-16 rounded-full bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center text-2xl font-bold text-white shadow-lg">
-              {user.fullName.charAt(0).toUpperCase()}
+              {avatarInitial}
             </div>
             <div>
-              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">{user.fullName}</h2>
+              <h2 className="text-xl font-semibold text-slate-900 dark:text-white">{fullName}</h2>
               <p className="text-sm text-slate-600 dark:text-slate-300">{user.phoneNumber}</p>
               {user.email && <p className="text-xs text-slate-500 dark:text-slate-400">{user.email}</p>}
               <span className="mt-2 inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-600 capitalize">
@@ -50,15 +57,15 @@ const Profile = () => {
           <div className="grid gap-4 text-sm text-slate-600 dark:text-slate-300 md:grid-cols-2">
             <div className="rounded-2xl bg-slate-50/80 p-4 dark:bg-slate-900/60">
               <p className="font-semibold text-slate-900 dark:text-white">Member since</p>
-              <p>{new Date(user.createdAt).toLocaleDateString()}</p>
+              <p>{memberSince}</p>
             </div>
             <div className="rounded-2xl bg-slate-50/80 p-4 dark:bg-slate-900/60">
               <p className="font-semibold text-slate-900 dark:text-white">Wallet balance</p>
-              <p>GHâ‚µ{user.walletBalance.toLocaleString()}</p>
+              <p>GH?{walletBalance.toLocaleString()}</p>
             </div>
             <div className="rounded-2xl bg-slate-50/80 p-4 dark:bg-slate-900/60">
               <p className="font-semibold text-slate-900 dark:text-white">Last updated</p>
-              <p>{new Date(user.walletUpdatedAt).toLocaleDateString()}</p>
+              <p>{walletUpdatedAt}</p>
             </div>
             <div className="rounded-2xl bg-slate-50/80 p-4 dark:bg-slate-900/60">
               <p className="font-semibold text-slate-900 dark:text-white">Account status</p>
@@ -74,13 +81,13 @@ const Profile = () => {
               <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                 <SmartphoneIcon size={16} /> iPhone 15 Pro
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Face ID active â€¢ Last login 2 hours ago</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Face ID active • Last login 2 hours ago</p>
             </div>
             <div className="rounded-2xl border border-slate-200/70 bg-white/80 p-4 dark:border-slate-700 dark:bg-slate-900/70">
               <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-white">
                 <SmartphoneIcon size={16} /> MacBook Air
               </p>
-              <p className="text-xs text-slate-500 dark:text-slate-400">Passcode enabled â€¢ Last login yesterday</p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">Passcode enabled • Last login yesterday</p>
             </div>
           </div>
         </div>
@@ -94,7 +101,10 @@ const Profile = () => {
             <ThemeToggle />
           </div>
           {preferences.map((item) => (
-            <div key={item.label} className="flex items-center justify-between rounded-2xl border border-slate-200/70 bg-white/80 px-4 py-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300">
+            <div
+              key={item.label}
+              className="flex items-center justify-between rounded-2xl border border-slate-200/70 bg-white/80 px-4 py-3 text-sm text-slate-600 dark:border-slate-700 dark:bg-slate-900/70 dark:text-slate-300"
+            >
               <span className="font-semibold text-slate-900 dark:text-white">{item.label}</span>
               <span className="text-slate-600 dark:text-slate-300">{item.value}</span>
             </div>

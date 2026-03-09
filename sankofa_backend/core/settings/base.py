@@ -43,6 +43,7 @@ INSTALLED_APPS = [
     "sankofa_backend.apps.common",
     "sankofa_backend.apps.disputes",
     "sankofa_backend.apps.admin_api",
+    "sankofa_backend.apps.notifications",
 ]
 
 MIDDLEWARE = [
@@ -196,6 +197,11 @@ SIMPLE_JWT = {
 AUTH_TEST_PHONE_OTPS = {
     "login": {
         "+233241234567": "112233",
+        "+233241235555": "112233",
+        "+233241236666": "112233",
+        "+233241237777": "112233",
+        "+233241238888": "112233",
+        "+233241239999": "112233",
     }
 }
 

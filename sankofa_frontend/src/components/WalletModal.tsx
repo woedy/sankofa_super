@@ -50,7 +50,9 @@ const WalletModal = ({ type, onClose, onSuccess }: WalletModalProps) => {
       }
 
       // Refresh user data to update wallet balance
+      console.log('[WalletModal] Deposit/withdrawal successful, refreshing user...');
       await refreshUser();
+      console.log('[WalletModal] User refreshed, calling onSuccess');
       onSuccess();
     } catch (err: any) {
       setError(err.message || `Failed to ${type} funds`);

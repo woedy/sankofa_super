@@ -32,7 +32,9 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       const hasSession = await authService.hasActiveSession();
       if (hasSession) {
-        const currentUser = await userService.getCurrentUser();
+        // Force refresh from API to get latest data
+        const currentUser = await userService.getCurrentUser(true);
+        console.log('[AuthContext] Loaded user from API:', currentUser?.walletBalance);
         setUser(currentUser);
       }
     } catch (error) {
@@ -53,8 +55,15 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   };
 
   const refreshUser = async () => {
+    console.log('[AuthContext] Refreshing user...');
     const refreshedUser = await userService.refreshCurrentUser();
-    setUser(refreshedUser);
+    console.log('[AuthContext] Refreshed user:', refreshedUser?.walletBalance);
+    // Create a new object reference to ensure React detects the change
+    if (refreshedUser) {
+      setUser({ ...refreshedUser });
+    } else {
+      setUser(null);
+    }
   };
 
   const updateUser = (updatedUser: User) => {

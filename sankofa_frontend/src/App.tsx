@@ -3,6 +3,7 @@ import Landing from './routes/Landing';
 import Onboarding from './routes/onboarding/Onboarding';
 import Login from './routes/auth/Login';
 import KycFlow from './routes/auth/KycFlow';
+import Register from './routes/auth/Register';
 import AppLayout from './routes/app/AppLayout';
 import Home from './routes/app/Home';
 import Groups from './routes/app/Groups';
@@ -22,6 +23,7 @@ const App = () => {
       <Route path="/" element={<Landing />} />
       <Route path="/onboarding" element={<Onboarding />} />
       <Route path="/auth/login" element={<Login />} />
+      <Route path="/auth/register" element={<Register />} />
       <Route path="/auth/kyc" element={<KycFlow />} />
       <Route path="/app" element={<ProtectedRoute><AppLayout /></ProtectedRoute>}>
         <Route index element={<Navigate to="home" replace />} />
